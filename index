@@ -1,0 +1,726 @@
+<title>Direx Consultation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --meta-blue:   #0866FF;
+    --meta-light:  #1877F2;
+    --claude-gold: #D4A853;
+    --claude-warm: #F5A623;
+    --bg:          #060810;
+    --surface:     #0D1117;
+    --surface2:    #161B24;
+    --border:      rgba(255,255,255,0.07);
+    --text:        #E8EDF5;
+    --muted:       #6B7A99;
+    --accent-glow: rgba(8,102,255,0.3);
+    --gold-glow:   rgba(212,168,83,0.25);
+    --danger:      #F26D6D;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    direction: ltr;
+    min-height: 100vh;
+  }
+
+  .orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; opacity: 0.5; }
+  .orb-1 { width:500px; height:500px; background:rgba(8,102,255,0.15);  top:-150px; right:-150px; }
+  .orb-2 { width:400px; height:400px; background:rgba(212,168,83,0.10); bottom:5%; left:-100px; }
+  .orb-3 { width:300px; height:300px; background:rgba(8,102,255,0.08);  top:45%; left:50%; transform:translate(-50%,-50%); }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(8,102,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(8,102,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  main { position: relative; z-index: 1; }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero {
+    min-height: 62vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 90px 24px 40px;
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(8,102,255,0.12);
+    border: 1px solid rgba(8,102,255,0.3);
+    border-radius: 100px; padding: 6px 18px;
+    font-size: 13px; color: var(--meta-blue);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.05em;
+    animation: fadeDown 0.8s ease both;
+  }
+  .badge::before { content: '●'; font-size: 8px; animation: pulse 2s infinite; }
+
+  .hero h1 {
+    margin-top: 24px;
+    font-size: clamp(32px, 6vw, 58px); font-weight: 700; line-height: 1.15;
+    background: linear-gradient(90deg, #0866FF, #00C3FF, #D4A853);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    animation: fadeUp 0.9s ease 0.2s both;
+    text-wrap: balance;
+  }
+
+  .hero p {
+    margin-top: 18px;
+    max-width: 540px;
+    font-size: 16px; line-height: 1.8; color: var(--muted);
+    animation: fadeUp 0.9s ease 0.35s both;
+  }
+
+  section { padding: 20px 0 56px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(8,102,255,0.03), transparent 60%);
+    pointer-events: none;
+  }
+
+  /* Terms card */
+  .terms-card {
+    background: linear-gradient(135deg, rgba(212,168,83,0.07), rgba(212,168,83,0.02));
+    border: 1px solid rgba(212,168,83,0.22);
+    border-radius: 18px;
+    padding: 30px 28px;
+    margin-bottom: 36px;
+  }
+  .terms-card h2 {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px; letter-spacing: 0.08em;
+    color: var(--claude-gold);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+    text-transform: uppercase;
+  }
+  .terms-card h2::before { content: '§'; font-size: 15px; }
+  .terms-list { display: grid; gap: 16px; }
+  .term-item {
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .term-icon {
+    flex: 0 0 auto;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: rgba(212,168,83,0.12);
+    border: 1px solid rgba(212,168,83,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 15px; color: var(--claude-gold);
+  }
+  .term-text b { display: block; font-size: 15px; color: var(--text); margin-bottom: 3px; }
+  .term-text span { font-size: 13.5px; line-height: 1.7; color: var(--muted); }
+
+  /* Form */
+  .form-card { padding: 34px 30px; }
+  .form-card::after {
+    content: ''; position: absolute;
+    top: 0; right: 0; left: 0; height: 2px;
+    background: linear-gradient(90deg, var(--meta-blue), #00C3FF, var(--claude-gold));
+  }
+
+  .form-title {
+    font-size: clamp(20px, 3vw, 26px); font-weight: 700; margin-bottom: 6px;
+  }
+  .form-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 28px; }
+
+  .field { margin-bottom: 22px; position: relative; }
+  .field label {
+    display: block; font-size: 13px; font-weight: 600;
+    margin-bottom: 9px; color: var(--text);
+  }
+  .field label .req { color: var(--claude-gold); margin-inline-start: 3px; }
+  .field label .opt {
+    font-family: 'Space Mono', monospace;
+    font-size: 10.5px; color: var(--muted);
+    font-weight: 400; margin-inline-start: 6px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="tel"],
+  .field input[type="url"],
+  .field textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14.5px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .field input::placeholder, .field textarea::placeholder { color: #47526B; }
+  .field input:focus, .field textarea:focus {
+    border-color: var(--meta-blue);
+    box-shadow: 0 0 0 3px rgba(8,102,255,0.14);
+  }
+  .field textarea { resize: vertical; min-height: 100px; line-height: 1.7; }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } }
+
+  /* Availability calendar grid */
+  .cal-note {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(212,168,83,0.08);
+    border: 1px solid rgba(212,168,83,0.22);
+    color: rgba(212,168,83,0.9);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12.5px; line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .cal-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface2);
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: 78px repeat(7, minmax(56px, 1fr));
+    min-width: 560px;
+  }
+  .cal-cell {
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8px 4px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+    border-inline-start: 1px solid var(--border);
+  }
+  .cal-grid > .cal-cell:nth-child(8n+1) { border-inline-start: none; }
+  .cal-head {
+    font-family: 'Space Mono', monospace;
+    font-size: 10.5px; letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 4px;
+    background: var(--surface);
+  }
+  .cal-corner { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .cal-time {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface);
+    justify-content: flex-start;
+    padding-inline-start: 12px;
+    position: sticky; left: 0;
+    white-space: nowrap;
+  }
+  .cal-slot {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-inline-start: 1px solid var(--border);
+    color: transparent;
+    cursor: pointer;
+    min-height: 40px;
+    transition: background 0.15s, border-color 0.15s;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .cal-slot:hover { background: rgba(8,102,255,0.08); }
+  .cal-slot:focus-visible { outline: 2px solid var(--meta-blue); outline-offset: -2px; }
+  .cal-slot.selected {
+    background: rgba(8,102,255,0.22);
+    box-shadow: inset 0 0 0 1px var(--meta-blue);
+    color: var(--meta-light);
+    font-size: 13px; font-weight: 700;
+  }
+  .cal-slot.booked {
+    background: repeating-linear-gradient(
+      135deg,
+      rgba(242,109,109,0.10),
+      rgba(242,109,109,0.10) 5px,
+      rgba(242,109,109,0.18) 5px,
+      rgba(242,109,109,0.18) 10px
+    );
+    cursor: not-allowed;
+    color: rgba(242,109,109,0.75);
+    font-size: 10.5px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.03em;
+  }
+  .cal-slot.booked:hover { background: rgba(242,109,109,0.16); }
+  .cal-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+  .cal-legend-item {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--muted);
+  }
+  .cal-legend .swatch {
+    width: 12px; height: 12px; border-radius: 3px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: inline-block;
+  }
+  .cal-legend .swatch.booked {
+    background: repeating-linear-gradient(
+      135deg, rgba(242,109,109,0.18), rgba(242,109,109,0.18) 3px,
+      rgba(242,109,109,0.32) 3px, rgba(242,109,109,0.32) 6px
+    );
+    border-color: rgba(242,109,109,0.4);
+  }
+  .cal-legend .swatch.picked {
+    background: rgba(8,102,255,0.22);
+    border-color: var(--meta-blue);
+  }
+  .cal-hint { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .cal-selected { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .cal-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(8,102,255,0.1);
+    border: 1px solid rgba(8,102,255,0.28);
+    color: var(--text);
+    border-radius: 100px;
+    padding: 5px 10px 5px 12px;
+    font-size: 12px;
+  }
+  .cal-chip button {
+    background: none; border: none; color: var(--muted); cursor: pointer;
+    font-size: 14px; line-height: 1; padding: 0;
+  }
+  .cal-chip button:hover { color: var(--danger); }
+  .cal-error {
+    display: none;
+    margin-top: 10px;
+    font-size: 12.5px; color: var(--danger);
+  }
+  .cal-error.show { display: block; }
+  .cal-wrap.error { box-shadow: 0 0 0 1px var(--danger); }
+
+  /* Pay question */
+  .pay-field {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 20px 18px;
+  }
+  .pay-field > label.q {
+    display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 4px;
+  }
+  .pay-price {
+    font-family: 'Space Mono', monospace;
+    color: var(--claude-gold);
+  }
+  .pay-hint { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+
+  .radio-group { display: flex; gap: 12px; flex-wrap: wrap; }
+  .radio-option {
+    flex: 1; min-width: 130px;
+    position: relative;
+  }
+  .radio-option input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+  .radio-option .box {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 12px 10px;
+    font-size: 13.5px; font-weight: 600;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .radio-option .box::before {
+    content: '';
+    width: 15px; height: 15px; border-radius: 50%;
+    border: 2px solid var(--muted);
+    flex: 0 0 auto;
+    transition: all 0.2s;
+  }
+  .radio-option input:checked + .box {
+    border-color: var(--meta-blue);
+    color: var(--text);
+    background: rgba(8,102,255,0.08);
+  }
+  .radio-option input:checked + .box::before {
+    border-color: var(--meta-blue);
+    background: radial-gradient(circle, var(--meta-blue) 0 40%, transparent 45%);
+  }
+  .radio-option input:focus-visible + .box { box-shadow: 0 0 0 3px rgba(8,102,255,0.25); }
+
+  .agree-line {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin: 26px 0 6px;
+    font-size: 12.5px; line-height: 1.7; color: var(--muted);
+  }
+  .agree-line input {
+    margin-top: 3px; accent-color: var(--meta-blue); flex: 0 0 auto;
+    width: 15px; height: 15px; cursor: pointer;
+  }
+  .agree-line label { cursor: pointer; }
+  .agree-line b { color: var(--claude-gold); font-weight: 600; }
+
+  .btn-primary {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%;
+    background: var(--meta-blue); color: #fff;
+    padding: 15px 32px; border-radius: 12px;
+    font-size: 15.5px; font-weight: 700;
+    font-family: 'IBM Plex Sans', sans-serif;
+    border: none; cursor: pointer;
+    box-shadow: 0 0 30px rgba(8,102,255,0.35);
+    transition: all 0.25s;
+    margin-top: 18px;
+  }
+  .btn-primary:hover { background: var(--meta-light); transform: translateY(-2px); box-shadow: 0 0 50px rgba(8,102,255,0.5); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary svg { width: 18px; height: 18px; }
+
+  .form-msg {
+    margin-top: 16px;
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 13.5px; line-height: 1.7;
+    display: none;
+  }
+  .form-msg.show { display: block; }
+  .form-msg.ok {
+    background: rgba(212,168,83,0.08);
+    border: 1px solid rgba(212,168,83,0.25);
+    color: rgba(212,168,83,0.9);
+  }
+  .form-msg.err {
+    background: rgba(242,109,109,0.08);
+    border: 1px solid rgba(242,109,109,0.3);
+    color: var(--danger);
+  }
+
+  footer {
+    text-align: center;
+    padding: 10px 24px 60px;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+  footer .foot-gold { color: var(--claude-gold); }
+
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-20px);} to { opacity:1; transform:translateY(0);} }
+  @keyframes fadeUp   { from { opacity:0; transform:translateY(30px);} to { opacity:1; transform:translateY(0);} }
+  @keyframes pulse     { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<main>
+  <header class="hero">
+    <span class="badge">DIREX LAB · CONSULTATION</span>
+    <h1>Book Your Strategy Consultation</h1>
+    <p>Fill in your details below and we'll review your request and get back to you to lock in a time. The session runs online, and it's a full sit-down — enough time to walk away with a clear plan for your brand.</p>
+  </header>
+
+  <div class="wrap">
+    <section style="padding-top:0;">
+
+      <div class="terms-card">
+        <h2>Consultation Details</h2>
+        <div class="terms-list">
+          <div class="term-item">
+            <div class="term-icon">⏱</div>
+            <div class="term-text">
+              <b>Full 2-hour session</b>
+              <span>Enough time to dig into the problem in detail and walk away with steps you can act on right away.</span>
+            </div>
+          </div>
+          <div class="term-item">
+            <div class="term-icon">↺</div>
+            <div class="term-text">
+              <b>Full refund guarantee</b>
+              <span>If you feel the session wasn't worth it, you get the full amount back — no questions asked.</span>
+            </div>
+          </div>
+          <div class="term-item">
+            <div class="term-icon">£</div>
+            <div class="term-text">
+              <b>Payment due in advance</b>
+              <span>The full amount (1500 EGP) is transferred before the session starts to confirm your booking.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <div class="form-title">Booking Details</div>
+        <div class="form-sub">All fields are required unless marked optional</div>
+
+        <form id="consultForm" novalidate>
+          <div class="field">
+            <label for="name">Full Name<span class="req">*</span></label>
+            <input type="text" id="name" name="name" placeholder="e.g. John Smith" required />
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="email">Email Address<span class="req">*</span></label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number<span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="+20 10xxxxxxxx" required />
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="website">Brand Website Link<span class="opt">optional</span></label>
+              <input type="url" id="website" name="website" placeholder="https://yourbrand.com" />
+            </div>
+            <div class="field">
+              <label for="instagram">Instagram Page Link<span class="req">*</span></label>
+              <input type="url" id="instagram" name="instagram" placeholder="https://instagram.com/yourbrand" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="problem">Quick summary of the problem you're facing<span class="req">*</span></label>
+            <textarea id="problem" name="problem" placeholder="Briefly describe the main issue with your brand or account..." required></textarea>
+          </div>
+
+          <div class="field">
+            <label>Preferred time for the consultation<span class="req">*</span></label>
+            <div class="cal-note">⚠ Bookings can't be made for the same day — please pick a slot at least 1 day from now.</div>
+            <div class="cal-wrap">
+              <div class="cal-grid" id="calGrid" role="grid" aria-label="Weekly availability"></div>
+            </div>
+            <div class="cal-legend">
+              <span class="cal-legend-item"><i class="swatch"></i>Available</span>
+              <span class="cal-legend-item"><i class="swatch booked"></i>Already booked</span>
+              <span class="cal-legend-item"><i class="swatch picked"></i>Your pick</span>
+            </div>
+            <div class="cal-hint">Tap every slot that could work — picking more than one gives us room to confirm faster.</div>
+            <div id="calSelected" class="cal-selected"></div>
+            <div id="calError" class="cal-error">Please select at least one time slot above.</div>
+            <input type="hidden" id="timing" name="timing" />
+          </div>
+
+          <div class="field pay-field">
+            <label class="q" for="pay_yes">Are you ready to pay <span class="pay-price">1500 EGP</span> for the consultation?<span class="req">*</span></label>
+            <div class="pay-hint">Fully refundable if you feel it wasn't worth it, per the terms above.</div>
+            <div class="radio-group">
+              <div class="radio-option">
+                <input type="radio" id="pay_yes" name="pay" value="Yes, I'm ready" required />
+                <label class="box" for="pay_yes">✓ Yes, I'm ready</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="pay_no" name="pay" value="No, not right now" />
+                <label class="box" for="pay_no">✕ No, not right now</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="agree-line">
+            <input type="checkbox" id="agree" required />
+            <label for="agree">I understand the session runs <b>2 hours</b>, that the <b>full amount</b> (1500 EGP) is transferred <b>before</b> the session, and that it's refundable if I feel it wasn't worth it.</label>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .18 5.32.18 11.88c0 2.1.55 4.14 1.6 5.94L0 24l6.32-1.66a11.86 11.86 0 0 0 5.72 1.46h.01c6.56 0 11.88-5.32 11.88-11.88 0-3.17-1.24-6.15-3.41-8.44zM12.06 21.6h-.01a9.7 9.7 0 0 1-4.95-1.36l-.35-.21-3.75.98 1-3.66-.23-.37a9.73 9.73 0 0 1-1.5-5.1c0-5.38 4.38-9.75 9.79-9.75 2.62 0 5.08 1.02 6.93 2.88a9.68 9.68 0 0 1 2.87 6.9c0 5.38-4.38 9.69-9.8 9.69z"/></svg>
+            Send Booking Request
+          </button>
+
+          <div id="formMsg" class="form-msg"></div>
+        </form>
+      </div>
+
+    </section>
+  </div>
+
+  <footer>
+    DIREX LAB <span class="foot-gold">·</span> your info goes straight to us — nobody else sees it
+  </footer>
+</main>
+
+<script>
+  // ⚠️ WhatsApp number that receives booking requests (international format, no + or 00)
+  const WHATSAPP_NUMBER = "201016981866";
+  // ⚠️ ntfy.sh topic that receives a push notification for every booking
+  const NTFY_TOPIC = "consultationfordirexlab7";
+
+  const form = document.getElementById('consultForm');
+  const msg = document.getElementById('formMsg');
+
+  // --- Availability grid (Sat–Fri x time bands) ---
+  const CAL_DAYS = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+  const CAL_SLOTS = [
+    '10 AM – 12 PM',
+    '12 – 2 PM',
+    '2 – 4 PM',
+    '4 – 6 PM',
+    '6 – 8 PM',
+    '8 – 10 PM',
+  ];
+
+  // ⚠️ Slots that are already confirmed with another client — grey these out so
+  // nobody else can pick the same time. Once you confirm a booking on WhatsApp,
+  // add its "Day Time" string here exactly as it appears in CAL_DAYS/CAL_SLOTS
+  // (e.g. 'Sat 10 AM – 12 PM') and republish. Cleared out slots that have passed.
+  const BOOKED_SLOTS = [
+    // 'Sat 10 AM – 12 PM',
+    // 'Mon 4 – 6 PM',
+  ];
+  const calGrid = document.getElementById('calGrid');
+  const calWrap = calGrid.closest('.cal-wrap');
+  const calSelectedBox = document.getElementById('calSelected');
+  const calError = document.getElementById('calError');
+  const timingInput = document.getElementById('timing');
+  const selectedSlots = new Set(); // values like "Sat 10 AM – 12 PM"
+  const slotButtons = new Map(); // value -> button element
+
+  function buildCalGrid() {
+    calGrid.innerHTML = '';
+    slotButtons.clear();
+
+    const corner = document.createElement('div');
+    corner.className = 'cal-cell cal-corner';
+    calGrid.appendChild(corner);
+
+    CAL_DAYS.forEach((day) => {
+      const head = document.createElement('div');
+      head.className = 'cal-cell cal-head';
+      head.textContent = day;
+      calGrid.appendChild(head);
+    });
+
+    CAL_SLOTS.forEach((slot) => {
+      const timeCell = document.createElement('div');
+      timeCell.className = 'cal-cell cal-time';
+      timeCell.textContent = slot;
+      calGrid.appendChild(timeCell);
+
+      CAL_DAYS.forEach((day) => {
+        const value = `${day} ${slot}`;
+        const isBooked = BOOKED_SLOTS.includes(value);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-cell cal-slot' + (isBooked ? ' booked' : '');
+        btn.setAttribute('aria-pressed', 'false');
+        if (isBooked) {
+          btn.disabled = true;
+          btn.textContent = 'Booked';
+          btn.setAttribute('aria-label', `${day}, ${slot}, already booked`);
+        } else {
+          btn.setAttribute('aria-label', `${day}, ${slot}`);
+          btn.addEventListener('click', () => toggleSlot(value));
+        }
+        calGrid.appendChild(btn);
+        slotButtons.set(value, btn);
+      });
+    });
+  }
+
+  function syncTiming() {
+    timingInput.value = Array.from(selectedSlots).join(', ');
+    calSelectedBox.innerHTML = '';
+    selectedSlots.forEach((value) => {
+      const chip = document.createElement('span');
+      chip.className = 'cal-chip';
+      chip.innerHTML = `${value} <button type="button" aria-label="Remove ${value}">×</button>`;
+      chip.querySelector('button').addEventListener('click', () => toggleSlot(value));
+      calSelectedBox.appendChild(chip);
+    });
+    if (selectedSlots.size > 0) {
+      calError.classList.remove('show');
+      calWrap.classList.remove('error');
+    }
+  }
+
+  function toggleSlot(value) {
+    if (BOOKED_SLOTS.includes(value)) return;
+    const btn = slotButtons.get(value);
+    if (selectedSlots.has(value)) {
+      selectedSlots.delete(value);
+      if (btn) { btn.classList.remove('selected'); btn.setAttribute('aria-pressed', 'false'); }
+    } else {
+      selectedSlots.add(value);
+      if (btn) { btn.classList.add('selected'); btn.setAttribute('aria-pressed', 'true'); }
+    }
+    syncTiming();
+  }
+
+  buildCalGrid();
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.className = 'form-msg';
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    if (selectedSlots.size === 0) {
+      calError.classList.add('show');
+      calWrap.classList.add('error');
+      calWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const data = {
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      phone: form.phone.value.trim(),
+      website: form.website.value.trim() || 'None',
+      instagram: form.instagram.value.trim(),
+      problem: form.problem.value.trim(),
+      timing: form.timing.value.trim(),
+      pay: form.pay.value,
+    };
+
+    const text =
+      `*New Consultation Booking - Direx Lab*\n\n` +
+      `Name: ${data.name}\n` +
+      `Email: ${data.email}\n` +
+      `Phone: ${data.phone}\n` +
+      `Brand website: ${data.website}\n` +
+      `Instagram: ${data.instagram}\n` +
+      `Preferred time: ${data.timing}\n` +
+      `Ready to pay 1500 EGP: ${data.pay}\n\n` +
+      `Problem summary:\n${data.problem}`;
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener');
+
+    // Best-effort push notification via ntfy.sh (opens + auto-closes a background tab)
+    try {
+      const ntfyTitle = `New consultation booking - ${data.name}`;
+      const ntfyUrl = `https://ntfy.sh/${NTFY_TOPIC}/trigger?t=${encodeURIComponent(ntfyTitle)}&m=${encodeURIComponent(text)}`;
+      const ntfyWin = window.open(ntfyUrl, '_blank');
+      setTimeout(() => { try { ntfyWin && ntfyWin.close(); } catch (err) {} }, 1200);
+    } catch (err) {}
+
+    msg.classList.add('show', 'ok');
+    msg.textContent = "You're all set! WhatsApp will open with your request pre-filled — just hit send.";
+  });
+</script>
