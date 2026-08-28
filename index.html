@@ -546,7 +546,7 @@
           </div>
 
           <button type="submit" class="btn-primary">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .18 5.32.18 11.88c0 2.1.55 4.14 1.6 5.94L0 24l6.32-1.66a11.86 11.86 0 0 0 5.72 1.46h.01c6.56 0 11.88-5.32 11.88-11.88 0-3.17-1.24-6.15-3.41-8.44zM12.06 21.6h-.01a9.7 9.7 0 0 1-4.95-1.36l-.35-.21-3.75.98 1-3.66-.23-.37a9.73 9.73 0 0 1-1.5-5.1c0-5.38 4.38-9.75 9.79-9.75 2.62 0 5.08 1.02 6.93 2.88a9.68 9.68 0 0 1 2.87 6.9c0 5.38-4.38 9.69-9.8 9.69z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             Send Booking Request
           </button>
 
@@ -563,8 +563,6 @@
 </main>
 
 <script>
-  // ⚠️ WhatsApp number that receives booking requests (international format, no + or 00)
-  const WHATSAPP_NUMBER = "201016981866";
   // ⚠️ ntfy.sh topic that receives a push notification for every booking
   const NTFY_TOPIC = "consultationfordirexlab7";
 
@@ -583,9 +581,9 @@
   ];
 
   // ⚠️ Slots that are already confirmed with another client — grey these out so
-  // nobody else can pick the same time. Once you confirm a booking on WhatsApp,
-  // add its "Day Time" string here exactly as it appears in CAL_DAYS/CAL_SLOTS
-  // (e.g. 'Sat 10 AM – 12 PM') and republish. Cleared out slots that have passed.
+  // nobody else can pick the same time. Once you confirm a booking, add its
+  // "Day Time" string here exactly as it appears in CAL_DAYS/CAL_SLOTS
+  // (e.g. 'Sat 10 AM – 12 PM') and republish. Clear out slots that have passed.
   const BOOKED_SLOTS = [
     // 'Sat 10 AM – 12 PM',
     // 'Mon 4 – 6 PM',
@@ -709,18 +707,15 @@
       `Ready to pay 1500 EGP: ${data.pay}\n\n` +
       `Problem summary:\n${data.problem}`;
 
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank', 'noopener');
-
-    // Best-effort push notification via ntfy.sh (opens + auto-closes a background tab)
-    try {
-      const ntfyTitle = `New consultation booking - ${data.name}`;
-      const ntfyUrl = `https://ntfy.sh/${NTFY_TOPIC}/trigger?t=${encodeURIComponent(ntfyTitle)}&m=${encodeURIComponent(text)}`;
-      const ntfyWin = window.open(ntfyUrl, '_blank');
-      setTimeout(() => { try { ntfyWin && ntfyWin.close(); } catch (err) {} }, 1200);
-    } catch (err) {}
+    // Push notification via ntfy.sh — the only popup this handler opens, so
+    // browsers don't treat it as a second/blocked popup (that was the bug when
+    // a WhatsApp window.open ran right before it).
+    const ntfyTitle = `New consultation booking - ${data.name}`;
+    const ntfyUrl = `https://ntfy.sh/${NTFY_TOPIC}/trigger?t=${encodeURIComponent(ntfyTitle)}&m=${encodeURIComponent(text)}`;
+    const ntfyWin = window.open(ntfyUrl, '_blank');
+    setTimeout(() => { try { ntfyWin && ntfyWin.close(); } catch (err) {} }, 1200);
 
     msg.classList.add('show', 'ok');
-    msg.textContent = "You're all set! WhatsApp will open with your request pre-filled — just hit send.";
+    msg.textContent = "Thanks! Your booking request has been sent — we'll get back to you shortly.";
   });
 </script>
