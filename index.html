@@ -390,6 +390,10 @@
   }
   .btn-primary:hover { background: var(--meta-light); transform: translateY(-2px); box-shadow: 0 0 50px rgba(8,102,255,0.5); }
   .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled {
+    opacity: 0.65; cursor: not-allowed;
+    transform: none; box-shadow: 0 0 30px rgba(8,102,255,0.35);
+  }
   .btn-primary svg { width: 18px; height: 18px; }
 
   .form-msg {
@@ -547,7 +551,7 @@
 
           <button type="submit" class="btn-primary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            Send Booking Request
+            <span class="btn-label">Send Booking Request</span>
           </button>
 
           <div id="formMsg" class="form-msg"></div>
@@ -669,7 +673,10 @@
 
   buildCalGrid();
 
-  form.addEventListener('submit', function (e) {
+  const submitBtn = form.querySelector('.btn-primary');
+  const submitLabel = submitBtn.querySelector('.btn-label');
+
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
     msg.className = 'form-msg';
 
@@ -707,14 +714,36 @@
       `Ready to pay 1500 EGP: ${data.pay}\n\n` +
       `Problem summary:\n${data.problem}`;
 
-    // Push notification via ntfy.sh — the only popup this handler opens, so
-    // browsers don't treat it as a second/blocked popup (that was the bug when
-    // a WhatsApp window.open ran right before it).
     const ntfyTitle = `New consultation booking - ${data.name}`;
-    const ntfyUrl = `https://ntfy.sh/${NTFY_TOPIC}/trigger?t=${encodeURIComponent(ntfyTitle)}&m=${encodeURIComponent(text)}`;
-    const ntfyWin = window.open(ntfyUrl, '_blank');
-    setTimeout(() => { try { ntfyWin && ntfyWin.close(); } catch (err) {} }, 1200);
+    submitBtn.disabled = true;
+    submitLabel.textContent = 'Sending…';
 
+    // Push notification via ntfy.sh. A silent POST is tried first — on your
+    // own host (no CSP restrictions) this sends invisibly, so visitors only
+    // ever see the thank-you message below, never a raw ntfy page. If the
+    // POST is blocked (e.g. inside a sandboxed preview), we fall back to a
+    // background tab that opens and closes itself.
+    let notified = false;
+    try {
+      const res = await fetch(`https://ntfy.sh/${NTFY_TOPIC}?title=${encodeURIComponent(ntfyTitle)}`, {
+        method: 'POST',
+        body: text,
+      });
+      notified = res.ok;
+    } catch (err) {
+      notified = false;
+    }
+
+    if (!notified) {
+      try {
+        const ntfyUrl = `https://ntfy.sh/${NTFY_TOPIC}/trigger?t=${encodeURIComponent(ntfyTitle)}&m=${encodeURIComponent(text)}`;
+        const ntfyWin = window.open(ntfyUrl, '_blank');
+        setTimeout(() => { try { ntfyWin && ntfyWin.close(); } catch (err) {} }, 1500);
+      } catch (err) {}
+    }
+
+    submitBtn.disabled = false;
+    submitLabel.textContent = 'Send Booking Request';
     msg.classList.add('show', 'ok');
     msg.textContent = "Thanks! Your booking request has been sent — we'll get back to you shortly.";
   });
