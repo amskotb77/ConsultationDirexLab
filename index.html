@@ -595,8 +595,6 @@
 </main>
 
 <script>
-  // ⚠️ ntfy.sh topic that receives a push notification for every booking
-  const NTFY_TOPIC = "consultationfordirexlab7";
 
   const form = document.getElementById('consultForm');
   const msg = document.getElementById('formMsg');
@@ -746,13 +744,14 @@
     submitBtn.disabled = true;
     submitLabel.textContent = 'Sending…';
 
-    // Push notification via ntfy.sh. If it can't be sent, the visitor gets their
+    // Our own server sends the notification (api/notify.js). If it can't be sent, the visitor gets their
     // answers ready to send on WhatsApp, so no booking is lost.
     let notified = false;
     try {
-      const res = await fetch(`https://ntfy.sh/${NTFY_TOPIC}?title=${encodeURIComponent(ntfyTitle)}`, {
+      const res = await fetch('/api/notify', {
         method: 'POST',
-        body: text,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: ntfyTitle, message: text })
       });
       notified = res.ok;
     } catch (err) {
