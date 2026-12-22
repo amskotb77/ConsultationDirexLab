@@ -582,7 +582,7 @@
 
           <button type="submit" class="btn-primary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            <span class="btn-label">Send Booking Request</span>
+            <span class="btn-label">Send &amp; open WhatsApp</span>
           </button>
 
           <div id="formMsg" class="form-msg" role="status"></div>
@@ -747,44 +747,44 @@
     submitBtn.disabled = true;
     submitLabel.textContent = 'Sending…';
 
-    // Our own server sends the notification (api/notify.js). If it can't be sent, the visitor gets their
-    // answers ready to send on WhatsApp, so no booking is lost.
+    // One click does both: our server sends the notification (api/notify.js), and
+    // WhatsApp opens with the answers written out. The tab has to open right here,
+    // inside the click, or browsers block it.
+    const waLink = 'https://wa.me/201016981866?text=' + encodeURIComponent('Hi Direx Lab! I just sent a consultation request:\n\n' + text);
     let notified = false;
     try {
-      const res = await fetch('/api/notify', {
+      const sending = fetch('/api/notify', {
         method: 'POST',
+        keepalive: true,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title: ntfyTitle, message: text })
       });
+      window.open(waLink, '_blank', 'noopener');
+      const res = await sending;
       notified = res.ok;
     } catch (err) {
       notified = false;
     }
 
     submitBtn.disabled = false;
-    submitLabel.textContent = 'Send Booking Request';
+    submitLabel.textContent = 'Send & open WhatsApp';
+
+    const waNext = document.createElement('a');
+    waNext.className = 'wa-next';
+    waNext.href = waLink;
+    waNext.target = '_blank';
+    waNext.rel = 'noreferrer';
+    waNext.textContent = 'Open WhatsApp';
 
     if (!notified) {
       msg.classList.add('show', 'err');
-      msg.textContent = "We couldn't send your request, but your answers are ready. ";
-      const link = document.createElement('a');
-      link.href = 'https://wa.me/201016981866?text=' + encodeURIComponent(text);
-      link.target = '_blank';
-      link.rel = 'noreferrer';
-      link.textContent = 'Tap here to send them on WhatsApp instead.';
-      msg.appendChild(link);
+      msg.textContent = 'One more step: press send in WhatsApp so your request reaches us.';
+      msg.appendChild(waNext);
       return;
     }
 
     msg.classList.add('show', 'ok');
-    msg.textContent = "Thanks! Your booking request has been sent — we'll get back to you shortly.";
-    // The booking is already in. This only opens the chat, with the answers written out.
-    const waNext = document.createElement('a');
-    waNext.className = 'wa-next';
-    waNext.href = 'https://wa.me/201016981866?text=' + encodeURIComponent('Hi Direx Lab! I just sent a consultation request:\n\n' + text);
-    waNext.target = '_blank';
-    waNext.rel = 'noreferrer';
-    waNext.textContent = 'Continue on WhatsApp';
+    msg.textContent = 'We got your request. Press send in WhatsApp to start the chat.';
     msg.appendChild(waNext);
     form.reset();
     Array.from(selectedSlots).forEach(toggleSlot);
