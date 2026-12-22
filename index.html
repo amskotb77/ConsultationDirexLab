@@ -451,6 +451,9 @@
   .site-head .back:hover { border-color: var(--meta-blue); }
   .form-title { font-family: 'Bricolage Grotesque', sans-serif; }
   .form-msg a { color: inherit; font-weight: 600; }
+  .wa-next{ display:flex; width:fit-content; align-items:center; min-height:44px; margin:.9rem auto 0; padding:.6rem 1.4rem; border-radius:99px; background:#25D366; color:#06210F !important; font-size:.95rem; font-weight:600; text-decoration:none; }
+  .wa-next:hover{ background:#3BE07A; }
+  .wa-next:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
   header.hero { min-height: 0; padding: 56px 24px 48px; }
   a:focus-visible { outline: 2px solid var(--meta-blue); outline-offset: 3px; border-radius: 4px; }
 </style>
@@ -775,6 +778,14 @@
 
     msg.classList.add('show', 'ok');
     msg.textContent = "Thanks! Your booking request has been sent — we'll get back to you shortly.";
+    // The booking is already in. This only opens the chat, with the answers written out.
+    const waNext = document.createElement('a');
+    waNext.className = 'wa-next';
+    waNext.href = 'https://wa.me/201016981866?text=' + encodeURIComponent('Hi Direx Lab! I just sent a consultation request:\n\n' + text);
+    waNext.target = '_blank';
+    waNext.rel = 'noreferrer';
+    waNext.textContent = 'Continue on WhatsApp';
+    msg.appendChild(waNext);
     form.reset();
     Array.from(selectedSlots).forEach(toggleSlot);
   });
