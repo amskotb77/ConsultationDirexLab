@@ -3,29 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Direx Consultation</title>
+<title>Book a consultation — Direx Lab</title>
+<meta name="description" content="A 2-hour online session about your e-commerce brand with Direx Lab. Pick the times that suit you and send your details.">
+<meta property="og:title" content="Book a consultation — Direx Lab">
+<meta property="og:description" content="A 2-hour online session about your e-commerce brand.">
+<meta property="og:image" content="https://www.direxlab.com/og.jpg">
+<meta property="og:url" content="https://consultation.direxlab.com/">
+<link rel="icon" href="https://www.direxlab.com/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="https://www.direxlab.com/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --meta-blue:   #0866FF;
-    --meta-light:  #1877F2;
-    --claude-gold: #D4A853;
+    --meta-blue:   #2563EB;
+    --meta-light:  #3B82F6;
+    --claude-gold: #FACC15;
     --claude-warm: #F5A623;
-    --bg:          #060810;
-    --surface:     #0D1117;
-    --surface2:    #161B24;
+    --bg:          #0A0A0A;
+    --surface:     #101013;
+    --surface2:    #17171B;
     --border:      rgba(255,255,255,0.07);
-    --text:        #E8EDF5;
-    --muted:       #6B7A99;
-    --accent-glow: rgba(8,102,255,0.3);
-    --gold-glow:   rgba(212,168,83,0.25);
+    --text:        #FFFFFF;
+    --muted:       #9A9AA4;
+    --accent-glow: rgba(37,99,235,0.3);
+    --gold-glow:   rgba(250,204,21,0.25);
     --danger:      #F26D6D;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     background: var(--bg);
     color: var(--text);
     overflow-x: hidden;
@@ -34,16 +41,16 @@
   }
 
   .orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; opacity: 0.5; }
-  .orb-1 { width:500px; height:500px; background:rgba(8,102,255,0.15);  top:-150px; right:-150px; }
-  .orb-2 { width:400px; height:400px; background:rgba(212,168,83,0.10); bottom:5%; left:-100px; }
-  .orb-3 { width:300px; height:300px; background:rgba(8,102,255,0.08);  top:45%; left:50%; transform:translate(-50%,-50%); }
+  .orb-1 { width:500px; height:500px; background:rgba(37,99,235,0.15);  top:-150px; right:-150px; }
+  .orb-2 { width:400px; height:400px; background:rgba(250,204,21,0.10); bottom:5%; left:-100px; }
+  .orb-3 { width:300px; height:300px; background:rgba(37,99,235,0.08);  top:45%; left:50%; transform:translate(-50%,-50%); }
 
   body::before {
     content: '';
     position: fixed; inset: 0;
     background-image:
-      linear-gradient(rgba(8,102,255,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(8,102,255,0.04) 1px, transparent 1px);
+      linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
     background-size: 60px 60px;
     pointer-events: none;
     z-index: 0;
@@ -62,11 +69,11 @@
 
   .badge {
     display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(8,102,255,0.12);
-    border: 1px solid rgba(8,102,255,0.3);
+    background: rgba(37,99,235,0.12);
+    border: 1px solid rgba(37,99,235,0.3);
     border-radius: 100px; padding: 6px 18px;
-    font-size: 13px; color: var(--meta-blue);
-    font-family: 'Space Mono', monospace;
+    font-size: 13px; color: #8FB4FF;
+    font-family: 'JetBrains Mono', monospace;
     letter-spacing: 0.05em;
     animation: fadeDown 0.8s ease both;
   }
@@ -75,8 +82,7 @@
   .hero h1 {
     margin-top: 24px;
     font-size: clamp(32px, 6vw, 58px); font-weight: 700; line-height: 1.15;
-    background: linear-gradient(90deg, #0866FF, #00C3FF, #D4A853);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -.04em; font-weight: 600;
     animation: fadeUp 0.9s ease 0.2s both;
     text-wrap: balance;
   }
@@ -99,20 +105,20 @@
   .card::before {
     content: '';
     position: absolute; inset: 0;
-    background: linear-gradient(135deg, rgba(8,102,255,0.03), transparent 60%);
+    background: linear-gradient(135deg, rgba(37,99,235,0.03), transparent 60%);
     pointer-events: none;
   }
 
   /* Terms card */
   .terms-card {
-    background: linear-gradient(135deg, rgba(212,168,83,0.07), rgba(212,168,83,0.02));
-    border: 1px solid rgba(212,168,83,0.22);
+    background: linear-gradient(135deg, rgba(250,204,21,0.07), rgba(250,204,21,0.02));
+    border: 1px solid rgba(250,204,21,0.22);
     border-radius: 18px;
     padding: 30px 28px;
     margin-bottom: 36px;
   }
   .terms-card h2 {
-    font-family: 'Space Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 13px; letter-spacing: 0.08em;
     color: var(--claude-gold);
     margin-bottom: 20px;
@@ -127,10 +133,10 @@
   .term-icon {
     flex: 0 0 auto;
     width: 34px; height: 34px; border-radius: 10px;
-    background: rgba(212,168,83,0.12);
-    border: 1px solid rgba(212,168,83,0.25);
+    background: rgba(250,204,21,0.12);
+    border: 1px solid rgba(250,204,21,0.25);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Space Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 15px; color: var(--claude-gold);
   }
   .term-text b { display: block; font-size: 15px; color: var(--text); margin-bottom: 3px; }
@@ -141,7 +147,7 @@
   .form-card::after {
     content: ''; position: absolute;
     top: 0; right: 0; left: 0; height: 2px;
-    background: linear-gradient(90deg, var(--meta-blue), #00C3FF, var(--claude-gold));
+    background: linear-gradient(90deg, var(--meta-blue), #3B82F6, var(--claude-gold));
   }
 
   .form-title {
@@ -156,7 +162,7 @@
   }
   .field label .req { color: var(--claude-gold); margin-inline-start: 3px; }
   .field label .opt {
-    font-family: 'Space Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px; color: var(--muted);
     font-weight: 400; margin-inline-start: 6px;
     letter-spacing: 0.03em;
@@ -173,16 +179,16 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 13px 16px;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 14.5px;
     color: var(--text);
     outline: none;
     transition: border-color 0.25s, box-shadow 0.25s;
   }
-  .field input::placeholder, .field textarea::placeholder { color: #47526B; }
+  .field input::placeholder, .field textarea::placeholder { color: #85858F; }
   .field input:focus, .field textarea:focus {
     border-color: var(--meta-blue);
-    box-shadow: 0 0 0 3px rgba(8,102,255,0.14);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.14);
   }
   .field textarea { resize: vertical; min-height: 100px; line-height: 1.7; }
 
@@ -192,9 +198,9 @@
   /* Availability calendar grid */
   .cal-note {
     display: flex; align-items: center; gap: 8px;
-    background: rgba(212,168,83,0.08);
-    border: 1px solid rgba(212,168,83,0.22);
-    color: rgba(212,168,83,0.9);
+    background: rgba(250,204,21,0.08);
+    border: 1px solid rgba(250,204,21,0.22);
+    color: rgba(250,204,21,0.9);
     border-radius: 10px;
     padding: 10px 14px;
     font-size: 12.5px; line-height: 1.6;
@@ -221,7 +227,7 @@
   }
   .cal-grid > .cal-cell:nth-child(8n+1) { border-inline-start: none; }
   .cal-head {
-    font-family: 'Space Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px; letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--muted);
@@ -230,7 +236,7 @@
   }
   .cal-corner { background: var(--surface); border-bottom: 1px solid var(--border); }
   .cal-time {
-    font-family: 'Space Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     color: var(--muted);
     background: var(--surface);
@@ -248,12 +254,12 @@
     cursor: pointer;
     min-height: 44px;
     transition: background 0.15s, border-color 0.15s;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
   }
-  .cal-slot:hover { background: rgba(8,102,255,0.08); }
+  .cal-slot:hover { background: rgba(37,99,235,0.08); }
   .cal-slot:focus-visible { outline: 2px solid var(--meta-blue); outline-offset: -2px; }
   .cal-slot.selected {
-    background: rgba(8,102,255,0.22);
+    background: rgba(37,99,235,0.22);
     box-shadow: inset 0 0 0 1px var(--meta-blue);
     color: var(--meta-light);
     font-size: 13px; font-weight: 700;
@@ -269,7 +275,7 @@
     cursor: not-allowed;
     color: rgba(242,109,109,0.75);
     font-size: 10.5px;
-    font-family: 'Space Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     letter-spacing: 0.03em;
   }
   .cal-slot.booked:hover { background: rgba(242,109,109,0.16); }
@@ -292,15 +298,15 @@
     border-color: rgba(242,109,109,0.4);
   }
   .cal-legend .swatch.picked {
-    background: rgba(8,102,255,0.22);
+    background: rgba(37,99,235,0.22);
     border-color: var(--meta-blue);
   }
   .cal-hint { font-size: 12px; color: var(--muted); margin-top: 10px; }
   .cal-selected { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .cal-chip {
     display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(8,102,255,0.1);
-    border: 1px solid rgba(8,102,255,0.28);
+    background: rgba(37,99,235,0.1);
+    border: 1px solid rgba(37,99,235,0.28);
     color: var(--text);
     border-radius: 100px;
     padding: 5px 10px 5px 12px;
@@ -330,7 +336,7 @@
     display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 4px;
   }
   .pay-price {
-    font-family: 'Space Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     color: var(--claude-gold);
   }
   .pay-hint { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
@@ -361,13 +367,13 @@
   .radio-option input:checked + .box {
     border-color: var(--meta-blue);
     color: var(--text);
-    background: rgba(8,102,255,0.08);
+    background: rgba(37,99,235,0.08);
   }
   .radio-option input:checked + .box::before {
     border-color: var(--meta-blue);
     background: radial-gradient(circle, var(--meta-blue) 0 40%, transparent 45%);
   }
-  .radio-option input:focus-visible + .box { box-shadow: 0 0 0 3px rgba(8,102,255,0.25); }
+  .radio-option input:focus-visible + .box { box-shadow: 0 0 0 3px rgba(37,99,235,0.25); }
 
   .agree-line {
     display: flex; align-items: flex-start; gap: 10px;
@@ -387,17 +393,17 @@
     background: var(--meta-blue); color: #fff;
     padding: 15px 32px; border-radius: 12px;
     font-size: 15.5px; font-weight: 700;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     border: none; cursor: pointer;
-    box-shadow: 0 0 30px rgba(8,102,255,0.35);
+    box-shadow: 0 0 30px rgba(37,99,235,0.35);
     transition: all 0.25s;
     margin-top: 18px;
   }
-  .btn-primary:hover { background: var(--meta-light); transform: translateY(-2px); box-shadow: 0 0 50px rgba(8,102,255,0.5); }
+  .btn-primary:hover { background: var(--meta-light); transform: translateY(-2px); box-shadow: 0 0 50px rgba(37,99,235,0.5); }
   .btn-primary:active { transform: translateY(0); }
   .btn-primary:disabled {
     opacity: 0.65; cursor: not-allowed;
-    transform: none; box-shadow: 0 0 30px rgba(8,102,255,0.35);
+    transform: none; box-shadow: 0 0 30px rgba(37,99,235,0.35);
   }
   .btn-primary svg { width: 18px; height: 18px; }
 
@@ -410,9 +416,9 @@
   }
   .form-msg.show { display: block; }
   .form-msg.ok {
-    background: rgba(212,168,83,0.08);
-    border: 1px solid rgba(212,168,83,0.25);
-    color: rgba(212,168,83,0.9);
+    background: rgba(250,204,21,0.08);
+    border: 1px solid rgba(250,204,21,0.25);
+    color: rgba(250,204,21,0.9);
   }
   .form-msg.err {
     background: rgba(242,109,109,0.08);
@@ -425,7 +431,7 @@
     padding: 10px 24px 60px;
     color: var(--muted);
     font-size: 12.5px;
-    font-family: 'Space Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     letter-spacing: 0.04em;
   }
   footer .foot-gold { color: var(--claude-gold); }
@@ -437,6 +443,16 @@
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
   }
+
+  .site-head { position: relative; z-index: 2; max-width: 1360px; margin: 0 auto; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; }
+  .site-head .mark { font: 600 22px 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; color: #fff; text-decoration: none; }
+  .site-head .mark b { color: var(--meta-blue); font-weight: inherit; } .site-head .mark small { color: var(--muted); font-size: 13px; }
+  .site-head .back { font-size: 14px; color: var(--text); text-decoration: none; border: 1px solid rgba(255,255,255,.14); border-radius: 99px; padding: 9px 18px; }
+  .site-head .back:hover { border-color: var(--meta-blue); }
+  .form-title { font-family: 'Bricolage Grotesque', sans-serif; }
+  .form-msg a { color: inherit; font-weight: 600; }
+  header.hero { min-height: 0; padding: 56px 24px 48px; }
+  a:focus-visible { outline: 2px solid var(--meta-blue); outline-offset: 3px; border-radius: 4px; }
 </style>
 </head>
 <body>
@@ -444,6 +460,11 @@
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
 <div class="orb orb-3"></div>
+
+<div class="site-head">
+  <a class="mark" href="https://www.direxlab.com/">Dire<b>X</b> <small>Lab</small></a>
+  <a class="back" href="https://www.direxlab.com/">Back to direxlab.com</a>
+</div>
 
 <main>
   <header class="hero">
@@ -561,7 +582,7 @@
             <span class="btn-label">Send Booking Request</span>
           </button>
 
-          <div id="formMsg" class="form-msg"></div>
+          <div id="formMsg" class="form-msg" role="status"></div>
         </form>
       </div>
 
@@ -725,11 +746,8 @@
     submitBtn.disabled = true;
     submitLabel.textContent = 'Sending…';
 
-    // Push notification via ntfy.sh. A silent POST is tried first — on your
-    // own host (no CSP restrictions) this sends invisibly, so visitors only
-    // ever see the thank-you message below, never a raw ntfy page. If the
-    // POST is blocked (e.g. inside a sandboxed preview), we fall back to a
-    // background tab that opens and closes itself.
+    // Push notification via ntfy.sh. If it can't be sent, the visitor gets their
+    // answers ready to send on WhatsApp, so no booking is lost.
     let notified = false;
     try {
       const res = await fetch(`https://ntfy.sh/${NTFY_TOPIC}?title=${encodeURIComponent(ntfyTitle)}`, {
@@ -741,18 +759,25 @@
       notified = false;
     }
 
-    if (!notified) {
-      try {
-        const ntfyUrl = `https://ntfy.sh/${NTFY_TOPIC}/trigger?t=${encodeURIComponent(ntfyTitle)}&m=${encodeURIComponent(text)}`;
-        const ntfyWin = window.open(ntfyUrl, '_blank');
-        setTimeout(() => { try { ntfyWin && ntfyWin.close(); } catch (err) {} }, 1500);
-      } catch (err) {}
-    }
-
     submitBtn.disabled = false;
     submitLabel.textContent = 'Send Booking Request';
+
+    if (!notified) {
+      msg.classList.add('show', 'err');
+      msg.textContent = "We couldn't send your request, but your answers are ready. ";
+      const link = document.createElement('a');
+      link.href = 'https://wa.me/201016981866?text=' + encodeURIComponent(text);
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+      link.textContent = 'Tap here to send them on WhatsApp instead.';
+      msg.appendChild(link);
+      return;
+    }
+
     msg.classList.add('show', 'ok');
     msg.textContent = "Thanks! Your booking request has been sent — we'll get back to you shortly.";
+    form.reset();
+    Array.from(selectedSlots).forEach(toggleSlot);
   });
 </script>
 </body>
